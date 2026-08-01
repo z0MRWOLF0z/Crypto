@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* ---- Type ---- */
+  --font-sans: var(--font-archivo), "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-jb), ui-monospace, monospace;
+
+  /* ---- Semantic tokens ---- */
+  --color-background: #020202;
+  --color-foreground: #f5f3ef;
+
+  --color-card: #070707;
+  --color-card-foreground: #f5f3ef;
+
+  --color-popover: #070707;
+  --color-popover-foreground: #f5f3ef;
+
+  --color-primary: #d4af37;
+  --color-primary-foreground: #060502;
+
+  --color-secondary: #0e0e0e;
+  --color-secondary-foreground: #f5f3ef;
+
+  --color-muted: #0e0e0e;
+  --color-muted-foreground: #8a8580;
+
+  --color-accent: #10b981;
+  --color-accent-foreground: #02120c;
+
+  --color-destructive: #b4443a;
+  --color-destructive-foreground: #f5f3ef;
+
+  --color-border: #1a1a1a;
+  --color-input: #1a1a1a;
+  --color-ring: #d4af37;
+
+  --radius: 0.125rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    height: 100%;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  body {
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Hide native scrollbars — navigation is driven by the spatial engine */
+  ::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+  }
+
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-primary) 30%, transparent);
+    color: var(--color-foreground);
+  }
+}
+
+@layer utilities {
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  /* Champagne gold editorial text clip */
+  .text-champagne {
+    background-image: linear-gradient(
+      168deg,
+      #f6e6b4 0%,
+      #d4af37 42%,
+      #8a6b1c 78%,
+      #e8d69a 100%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  .micro-label {
+    font-size: 0.625rem;
+    line-height: 1;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--color-muted-foreground);
+  }
+
+  /* Atmospheric breathing mesh — 8s ease-in-out infinite */
+  .atmos-breathe {
+    animation: atmos-breathe 8s ease-in-out infinite;
+  }
+
+  .atmos-drift {
+    animation: atmos-drift 26s ease-in-out infinite alternate;
+  }
+
+  .gold-scan {
+    animation: gold-scan 4.5s linear infinite;
+  }
+
+  .pulse-dot {
+    animation: pulse-dot 1.8s ease-in-out infinite;
+  }
+
+  .vault-glow {
+    animation: vault-glow 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes atmos-breathe {
+  0% {
+    opacity: 0.15;
+    transform: scale(1.02);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(1.14);
+  }
+  100% {
+    opacity: 0.15;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes atmos-drift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(2%, 1.5%, 0) rotate(3deg);
+  }
+}
+
+@keyframes gold-scan {
+  0% {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  88% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(120%);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-accent) 70%, transparent);
+  }
+  50% {
+    opacity: 0.65;
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-accent) 0%, transparent);
+  }
+}
+
+@keyframes vault-glow {
+  0%,
+  100% {
+    box-shadow: inset 0 0 30px -12px color-mix(in oklab, var(--color-accent) 55%, transparent);
+  }
+  50% {
+    box-shadow: inset 0 0 60px -6px color-mix(in oklab, var(--color-accent) 85%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atmos-breathe,
+  .atmos-drift,
+  .gold-scan,
+  .pulse-dot,
+  .vault-glow {
+    animation: none !important;
+  }
+}
