@@ -218,20 +218,23 @@ function RingCard({
   const borderOpacity = useTransform(frontness, [0.4, 1], [0, 1])
 
   return (
-    <motion.button
-      type="button"
-      onClick={() => onSelect(entry.id, index)}
-      aria-label={entry.name}
-      className="absolute inset-0 backface-hidden"
-      style={{
-        transform: `rotateY(${index * STEP}deg) translateZ(${RADIUS}px)`,
-        transformStyle: "preserve-3d",
-        scale,
-        opacity,
-        filter,
-      }}
+    /**
+     * Placement and depth-of-field are deliberately split across two layers.
+     * The outer shell owns the cylindrical matrix, the inner motion layer owns
+     * the lens response — if both lived on one element, Framer Motion's
+     * generated transform would overwrite the rotateY/translateZ placement.
+     */
+    <div
+      className="absolute inset-0 preserve-3d"
+      style={{ transform: `rotateY(${index * STEP}deg) translateZ(${RADIUS}px)` }}
     >
-      <div className="relative h-full w-full border border-border bg-black/60 p-4 backdrop-blur-2xl">
+      <motion.button
+        type="button"
+        onClick={() => onSelect(entry.id, index)}
+        aria-label={entry.name}
+        className="relative block h-full w-full border border-border bg-black/60 p-4 text-start backface-hidden backdrop-blur-2xl"
+        style={{ scale, opacity, filter }}
+      >
         {/* focal gold frame */}
         <motion.span
           aria-hidden
@@ -274,8 +277,8 @@ function RingCard({
         <span className="absolute end-4 top-4 font-mono text-[9px] tabular text-muted-foreground">
           {String(index + 1).padStart(2, "0")}
         </span>
-      </div>
-    </motion.button>
+      </motion.button>
+    </div>
   )
 }
 

@@ -307,17 +307,19 @@ export function WorldHero({ active }: { active: boolean }) {
         </motion.dl>
       </div>
 
-      {/* dive prompt */}
+      {/* dive affordance — the wording lives on the global depth rail, so this
+          is purely the chevron, parked above the rail to avoid a double prompt */}
       <motion.button
         type="button"
         onClick={() => goTo(1)}
-        className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2"
+        aria-label={t.hud.scrollHint}
+        className="absolute bottom-28 left-1/2 z-10 -translate-x-1/2"
         initial={{ opacity: 0 }}
         animate={active ? { opacity: 1 } : { opacity: 0 }}
         transition={{ delay: 1.1, duration: 0.6 }}
       >
-        <span className="micro-label">{t.hud.scrollHint}</span>
         <motion.span
+          className="block"
           animate={{ y: [0, 7, 0], opacity: [0.4, 1, 0.4] }}
           transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
         >

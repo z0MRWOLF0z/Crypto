@@ -90,7 +90,10 @@ export function RadarNav() {
         <div className="absolute inset-0" style={{ transform: "translateZ(46px)" }}>
           {nodes.map((node, i) => {
             const angle = (i * 90 - 90) * (Math.PI / 180)
-            const left = R + Math.cos(angle) * (NODE_RADIUS + 16)
+            // The east/west labels carry the longest words, so their radius is
+            // compressed to keep the whole compass inside its own footprint
+            // instead of bleeding off the viewport edge.
+            const left = R + Math.cos(angle) * (NODE_RADIUS + 16) * 0.5
             const top = R + Math.sin(angle) * (NODE_RADIUS + 16) * 0.62
             const active = index === node.world
             return (
